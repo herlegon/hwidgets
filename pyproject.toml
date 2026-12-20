@@ -3,14 +3,14 @@ name = "hwidgets"
 description = "Customized PySide6 widgets for Herlegon tools"
 readme = "README.md"
 authors = [
-    { name = "Jep Etau" }
+    {name = "Jep Etau", email = "jep.etau@gmail.com"},
 ]
-requires-python = ">=3.12"
+requires-python = ">= 3.14"
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Developers",
     "Operating System :: OS Independent",
-    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.14",
 ]
 dependencies = [
     "hytils",
@@ -19,24 +19,38 @@ dependencies = [
 ]
 dynamic = ["version"]
 
+[project.optional-dependencies]
+# pip install .[release]
+release = [
+    "hytils @ git+https://github.com/herlegon/hytils.git",
+]
+dev = [
+    "hytils",
+]
+
 [project.urls]
 Homepage = "https://github.com/herlegon/hwidgets"
 
 [build-system]
-requires = ["setuptools >= 80.9.0", "wheel"]
+requires = ["setuptools >= 84.0.0", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools.packages.find]
 where = ["."]
 include = ["hwidgets"]
-exclude = ["tests*", "scripts", "rlg_widgets"]
+exclude = ["tests*", "scripts", "qtdesigner", "study", "tests"]
 
 [tool.setuptools.dynamic]
 version = { attr = "hwidgets.__version__" }
 
 [tool.black]
 line-length = 90
-target-version = ['py312']
+target-version = ['py314']
+
+[tool.mypy]
+python_version = "3.14"
+warn_return_any = true
+warn_unused_configs = true
 
 [tool.ruff]
 exclude = ["*"]
